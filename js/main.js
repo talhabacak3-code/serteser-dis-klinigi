@@ -285,32 +285,69 @@
     ];
 
     // Serbest metin için anahtar kelime eşleşmesi
+    // Semptom/sağlık cevaplarının sonuna eklenen muayene yönlendirmesi
+    var muayeneSon = " Net teşhis ancak muayeneyle konur; en doğrusu diş hekimimiz Murat Serteser'in sizi değerlendirmesidir. Bizi arayabilir (0272 215 44 36 · 0555 599 72 44) veya WhatsApp'tan yazabilirsiniz.";
+
     var kurallar = [
-      { k: ["implant", "vida"], a: konular[4].a },
-      { k: ["saat", "kaçta", "açık", "mesai", "ne zaman", "kapalı"], a: konular[1].a },
-      { k: ["adres", "konum", "nerede", "neresi", "yer", "harita", "nasıl gel"], a: konular[2].a },
-      { k: ["randevu", "ulaş", "telefon", "numara", "ara", "iletişim"], a: konular[3].a },
-      { k: ["fiyat", "ücret", "ne kadar", "para", "maliyet", "kaç para"], a: konular[5].a },
-      { k: ["beyazlat", "beyazlık"], a: "Klinik tipi ve ev tipi beyazlatma yöntemleriyle dişlerinizi güvenle birkaç ton açıyoruz; mine dostu ve tek seansta görünür sonuç." },
-      { k: ["ortodonti", "diş teli", "tel ", "plak", "aligner", "çapraşık"], a: "Metal/şeffaf tel ve şeffaf plak (aligner) seçenekleriyle çapraşık dişleri ve kapanış bozukluklarını düzeltiyoruz. Çocuk ve yetişkinlere uygundur." },
-      { k: ["zirkonyum", "kaplama", "lamine", "gülüş"], a: "Zirkonyum kuronlar ve lamine porselenlerle doğal görünümlü, dayanıklı estetik gülüş tasarımı yapıyoruz." },
-      { k: ["kanal"], a: "İlerlemiş çürük/enfeksiyonda diş sinirini temizleyip dolgulayarak dişinizi çekmeden kurtarıyoruz; modern ve ağrısız tekniklerle." },
-      { k: ["çocuk", "cocuk", "süt diş", "pedodonti"], a: "Çocuklarımıza korkutmadan, eğlenceli bir yaklaşımla; flor ve fissür örtücü gibi koruyucu uygulamalar ve süt dişi tedavileri sunuyoruz." },
-      { k: ["diş eti", "kanama", "periodont", "diş taşı", "detertraj"], a: "Diş eti iltihabı, kanama ve diş taşı için derin temizlik ve periodontal tedaviler uyguluyoruz." },
-      { k: ["20 yaş", "yirmi yaş", "çekim", "cerrahi", "gömülü"], a: "Gömülü 20 yaş dişleri, zorlu çekimler ve küçük cerrahi işlemleri konforlu ve güvenli şekilde yapıyoruz." },
+      /* --- Semptom / sağlık soruları (doktora sorulur gibi), m:muayene yönlendirmesi ekle --- */
+      { m: 1, k: ["hassas", "soğuk", "sıcak", "üşüt", "kamaş", "sızla"],
+        a: "Soğuk/sıcakta hissedilen bu tür hassasiyet genellikle mine aşınması, diş eti çekilmesi, çürük ya da dolgu kenarındaki mikro açıklıklardan kaynaklanır. Çoğu zaman hassasiyet giderici diş macunu ve basit tedavilerle rahatlar; ancak nedenini netleştirmek gerekir." },
+      { m: 1, k: ["ağrı", "ağrıyor", "ağrısı", "zonk", "ne iyi gelir", "acıyor", "sızı"],
+        a: "Diş ağrısının birçok nedeni olabilir (çürük, enfeksiyon, diş eti sorunları, hassasiyet vb.). Geçici olarak ılık tuzlu su ile gargara ve doktor önerisiyle basit ağrı kesiciler rahatlatabilir; fakat ağrının kaynağı mutlaka bulunmalıdır." },
+      { m: 1, k: ["şiş", "apse", "abse", "iltihap", "irin", "cerahat"],
+        a: "Şişlik ve iltihap çoğunlukla bir enfeksiyon belirtisidir ve kendiliğinden geçmez; tedavi mutlaka hekim kontrolünde planlanmalıdır." },
+      { m: 1, k: ["kırıl", "kırık", "koptu", "kopan", "düştü", "çatla"],
+        a: "Kırılan/çatlayan dişte varsa parçayı saklayın. Çoğu vakada diş; dolgu, kaplama ya da uygun yöntemlerle onarılabilir, bu yüzden geç kalmamak önemli." },
+      { m: 1, k: ["çürük", "çürü"],
+        a: "Çürükler erken dönemde dolguyla; ilerlediyse kanal tedavisiyle çözülebilir. Erken müdahale dişi korur ve daha büyük işlemleri önler." },
+      /* --- Tedavi süreleri / bilgileri (çalışma saatiyle karışmasın) --- */
+      { k: ["kanal"],
+        a: "Kanal tedavisi genellikle 1-2 seansta tamamlanır (vakaya göre değişebilir). İşlem lokal anestezi altında ağrısızdır ve dişinizi çekmeden kurtarmayı hedefler." },
+      { k: ["beyazlat", "beyazlık"],
+        a: "Klinik tipi ve ev tipi beyazlatma yöntemleriyle dişlerinizi güvenle birkaç ton açıyoruz; mine dostu ve genellikle tek seansta görünür sonuç verir." },
+      { k: ["ortodonti", "diş teli", "tel tak", "plak", "aligner", "çapraşık"],
+        a: "Ortodonti (diş teli) tedavisi ortalama 12-24 ay sürer; süre, bozukluğun derecesine ve yaşa göre değişir. Metal/şeffaf tel ve şeffaf plak seçenekleri mevcuttur." },
+      { k: ["zirkonyum", "kaplama", "lamine", "gülüş tasar", "estetik diş"],
+        a: "Zirkonyum kuronlar ve lamine porselenlerle doğal görünümlü, dayanıklı estetik gülüş tasarımı yapıyoruz." },
+      { k: ["implant", "vida"],
+        a: "İmplant, eksik dişlerin yerine çene kemiğine yerleştirilen titanyum vidalarla kalıcı diş kazandırır. Vida yerleştirildikten sonra kemiğe kaynaması için ortalama 2-3 ay beklenir; ardından kalıcı diş yapılır. Uygunluk muayene ve röntgenle belirlenir." },
+      { k: ["çocuk", "cocuk", "süt diş", "pedodonti", "bebek diş"],
+        a: "Çocuklarımıza korkutmadan, eğlenceli bir yaklaşımla; flor ve fissür örtücü gibi koruyucu uygulamalar ve süt dişi tedavileri sunuyoruz." },
+      { k: ["diş eti", "dis eti", "kanama", "kanıyor", "periodont", "diş taşı", "detertraj"],
+        a: "Diş eti kanaması çoğu zaman diş taşı ve iltihabın habercisidir. Diş taşı temizliği (detertraj) ve periodontal tedavilerle sağlıklı diş etlerine kavuşabilirsiniz." },
+      { k: ["20 yaş", "yirmi yaş", "çekil", "çekim", "cerrahi", "gömülü"],
+        a: "Gömülü 20 yaş dişleri, zorlu çekimler ve küçük cerrahi işlemleri konforlu ve güvenli şekilde yapıyoruz. Ağrısız ve kontrollü bir süreçtir." },
+      { k: ["ağız koku", "nefes koku", "koku"],
+        a: "Ağız kokusu çoğunlukla diş taşı, diş eti sorunları veya ağız hijyeniyle ilgilidir. Diş taşı temizliği ve düzenli bakımla büyük ölçüde giderilir." },
+      /* --- Pratik bilgiler --- */
+      { k: ["çalışma saat", "kaçta açık", "kaçta kapal", "açık mısınız", "açıksınız", "mesai", "saat kaçta", "ne zaman açık", "pazar açık", "cumartesi açık", "hangi saat", "hangi gün", "kaça kadar"],
+        a: konular[1].a },
+      { k: ["adres", "konum", "nerede", "neresi", "harita", "nasıl gel", "yol tarif", "nerdesiniz"], a: konular[2].a },
+      { k: ["randevu", "ulaş", "telefon", "numara", "arama", "iletişim"], a: konular[3].a },
+      { k: ["fiyat", "ücret", "kaç para", "kaç lira", "kaça", "maliyet", "ne kadar tut", "ücretli"], a: konular[5].a },
       { k: ["whatsapp", "wp"], a: "Tabii! Aşağıdaki \"WhatsApp'tan bize ulaşın\" bağlantısına dokunarak hemen yazabilirsiniz." },
-      { k: ["merhaba", "selam", "iyi günler", "günaydın"], a: "Merhaba! 👋 Size nasıl yardımcı olabilirim? Aşağıdaki konulardan birini seçebilir veya sorunuzu yazabilirsiniz." },
-      { k: ["teşekkür", "sağol", "eyvallah"], a: "Rica ederiz! 🦷 Başka bir sorunuz olursa buradayım. Sağlıklı gülüşler!" }
+      { k: ["teşekkür", "sağol", "sağ ol", "eyvallah", "teşekkurler"], a: "Rica ederiz! 🦷 Başka bir sorunuz olursa buradayım. Sağlıklı gülüşler!" }
     ];
 
+    var selamRe = /^(selam(lar)?|merhabalar|merhaba|mrb|slm|iyi\s*günler|iyi\s*akşamlar|günaydın|hey)\b[\s!.,]*/;
+
     function cevapBul(metin) {
-      var t = (metin || "").toLocaleLowerCase("tr");
+      var t = (metin || "").toLocaleLowerCase("tr").trim();
+      // Sadece selamlamaysa karşılama ver
+      if (/^(selam(lar)?|merhabalar|merhaba|mrb|slm|iyi\s*günler|iyi\s*akşamlar|günaydın|hey)[\s!.,]*$/.test(t)) {
+        return "Merhaba! 👋 Size nasıl yardımcı olabilirim? Aşağıdaki başlıklardan birini seçebilir veya sorunuzu yazabilirsiniz.";
+      }
+      // Baştaki selamlamayı at, gerçek soruya odaklan
+      t = t.replace(selamRe, "");
       for (var i = 0; i < kurallar.length; i++) {
         for (var j = 0; j < kurallar[i].k.length; j++) {
-          if (t.indexOf(kurallar[i].k[j]) > -1) return kurallar[i].a;
+          if (t.indexOf(kurallar[i].k[j]) > -1) {
+            return kurallar[i].a + (kurallar[i].m ? muayeneSon : "");
+          }
         }
       }
-      return "Bu konuda en doğru bilgiyi verebilmemiz için bizi aramanızı veya WhatsApp'tan yazmanızı öneririm. Aşağıdaki hazır başlıklardan da yararlanabilirsiniz. 🦷";
+      // Genel ("yuvarlak") cevap
+      return "Sorunuzu tam olarak anlayamadım ama yardımcı olmak isterim 🦷 Diş sağlığınızla ilgili şikâyetlerde en doğru yol, muayenedir." + muayeneSon;
     }
 
     // --- Launcher ---
