@@ -476,8 +476,15 @@ h1, h2, h3, h4 { font-family: var(--font-baslik); line-height: 1.2; color: var(-
 .footer-sosyal a:hover { background: var(--kirmizi); }
 .footer-alt {
   border-top: 1px solid rgba(255,255,255,0.12); margin-top: 40px; padding-top: 22px;
-  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.88rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.88rem;
 }
+.footer-alt .imge-kredi {
+  display: inline-flex; align-items: center; gap: 7px;
+  color: rgba(255,255,255,0.72); text-decoration: none; transition: color 0.2s ease;
+}
+.footer-alt .imge-kredi:hover { color: #fff; }
+.footer-alt .imge-kredi svg { width: 15px; height: 15px; flex-shrink: 0; }
+.footer-alt .imge-kredi b { font-weight: 700; }
 
 /* ===========================================================
    ANİMASYON
