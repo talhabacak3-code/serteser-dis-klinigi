@@ -286,7 +286,7 @@
 
     // Serbest metin için anahtar kelime eşleşmesi
     // Semptom/sağlık cevaplarının sonuna eklenen muayene yönlendirmesi
-    var muayeneSon = " Net teşhis ancak muayeneyle konur; en doğrusu diş hekimimiz Murat Serteser'in sizi değerlendirmesidir. Bizi arayabilir (0272 215 44 36 · 0555 599 72 44) veya WhatsApp'tan yazabilirsiniz.";
+    var muayeneSon = " Net teşhis ancak muayeneyle konur; en doğrusu diş hekimimiz Murat Serteser'in sizi değerlendirmesidir. Bizi arayabilir (<a href=\"tel:+902722154436\">0272 215 44 36</a> · <a href=\"tel:+905555997244\">0555 599 72 44</a>) veya <a href=\"" + WA + "\" target=\"_blank\" rel=\"noopener\">WhatsApp'tan</a> yazabilirsiniz.";
 
     var kurallar = [
       /* --- Semptom / sağlık soruları (doktora sorulur gibi), m:muayene yönlendirmesi ekle --- */
