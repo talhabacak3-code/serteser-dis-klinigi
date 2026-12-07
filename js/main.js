@@ -275,7 +275,7 @@
       { c: "Çalışma Saatleri", q: "Çalışma saatleriniz nedir?",
         a: "Cuma ve Pazar hariç her gün <b>12:00 – 17:00</b> arası hizmet veriyoruz. Cuma ve Pazar günleri kapalıyız." },
       { c: "Adres / Konum", q: "Adresiniz neresi?",
-        a: "📍 Dumlupınar Mah. 2. Dumlupınar Cad. Acar İşhanı Kat: 2 No: 18-19, Afyonkarahisar. Konum için <a href=\"iletisim.html\">İletişim</a> sayfamızdaki haritayı kullanabilirsiniz." },
+        a: "📍 Dumlupınar Mah. 2. Dumlupınar Cad. Acar İşhanı Kat: 2 No: 18-19, 03200 Afyonkarahisar Merkez. Konum için <a href=\"iletisim.html\">İletişim</a> sayfamızdaki haritayı kullanabilirsiniz." },
       { c: "İletişim / Randevu", q: "Size nasıl ulaşabilirim?",
         a: "Bize <a href=\"tel:+902722154436\">0272 215 44 36</a> veya <a href=\"tel:+905555997244\">0555 599 72 44</a> numaralarından ulaşabilir, WhatsApp'tan yazabilirsiniz. Muayenehanemizde hizmet almak için bizi arayıp uygun bir saatte gelebilirsiniz." },
       { c: "İmplant", q: "İmplant hakkında bilgi alabilir miyim?",
