@@ -266,4 +266,147 @@
     });
   }
 
+  /* ---------- Serteser AI — kurallı sohbet asistanı ---------- */
+  (function () {
+    var WA = "https://wa.me/905555997244?text=" + encodeURIComponent("Merhaba, bilgi almak istiyorum.");
+    var robotIkon =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4.5V8M8.5 13h.01M15.5 13h.01M9.5 16h5"/><circle cx="12" cy="3.4" r="1.2"/></svg>';
+
+    // Konu kartları: buton metni, kullanıcı sorusu, asistan cevabı
+    var konular = [
+      { c: "Tedaviler", q: "Hangi tedavileri yapıyorsunuz?",
+        a: "İmplant, ortodonti (diş teli), diş beyazlatma, zirkonyum & estetik diş, kanal tedavisi, diş eti tedavisi, çocuk diş hekimliği ve ağız-diş cerrahisi dahil tüm tedavileri sunuyoruz. Detaylar için <a href=\"hizmetler.html\">Hizmetler</a> sayfamıza göz atabilirsiniz." },
+      { c: "Çalışma Saatleri", q: "Çalışma saatleriniz nedir?",
+        a: "Cuma ve Pazar hariç her gün <b>12:00 – 17:00</b> arası hizmet veriyoruz. Cuma ve Pazar günleri kapalıyız." },
+      { c: "Adres / Konum", q: "Adresiniz neresi?",
+        a: "📍 Dumlupınar Mah. 2. Dumlupınar Cad. Acar İşhanı Kat: 2 No: 18-19, Afyonkarahisar. Konum için <a href=\"iletisim.html\">İletişim</a> sayfamızdaki haritayı kullanabilirsiniz." },
+      { c: "İletişim / Randevu", q: "Size nasıl ulaşabilirim?",
+        a: "Bize <a href=\"tel:+902722154436\">0272 215 44 36</a> veya <a href=\"tel:+905555997244\">0555 599 72 44</a> numaralarından ulaşabilir, WhatsApp'tan yazabilirsiniz. Muayenehanemizde hizmet almak için bizi arayıp uygun bir saatte gelebilirsiniz." },
+      { c: "İmplant", q: "İmplant hakkında bilgi alabilir miyim?",
+        a: "İmplant, eksik dişlerin yerine çene kemiğine yerleştirilen titanyum vidalarla kalıcı ve doğal görünümlü dişler kazandırır; komşu dişlere zarar vermez. Uygunluk, ağız içi muayene ve röntgenle belirlenir." },
+      { c: "Fiyat Bilgisi", q: "Fiyat bilgisi alabilir miyim?",
+        a: "Tedavi ücretleri; ağız muayenesi ve röntgen sonrası kişiye ve vakaya özel belirlenir. Net bilgi için lütfen bizi arayın veya WhatsApp'tan yazın." }
+    ];
+
+    // Serbest metin için anahtar kelime eşleşmesi
+    var kurallar = [
+      { k: ["implant", "vida"], a: konular[4].a },
+      { k: ["saat", "kaçta", "açık", "mesai", "ne zaman", "kapalı"], a: konular[1].a },
+      { k: ["adres", "konum", "nerede", "neresi", "yer", "harita", "nasıl gel"], a: konular[2].a },
+      { k: ["randevu", "ulaş", "telefon", "numara", "ara", "iletişim"], a: konular[3].a },
+      { k: ["fiyat", "ücret", "ne kadar", "para", "maliyet", "kaç para"], a: konular[5].a },
+      { k: ["beyazlat", "beyazlık"], a: "Klinik tipi ve ev tipi beyazlatma yöntemleriyle dişlerinizi güvenle birkaç ton açıyoruz; mine dostu ve tek seansta görünür sonuç." },
+      { k: ["ortodonti", "diş teli", "tel ", "plak", "aligner", "çapraşık"], a: "Metal/şeffaf tel ve şeffaf plak (aligner) seçenekleriyle çapraşık dişleri ve kapanış bozukluklarını düzeltiyoruz. Çocuk ve yetişkinlere uygundur." },
+      { k: ["zirkonyum", "kaplama", "lamine", "gülüş"], a: "Zirkonyum kuronlar ve lamine porselenlerle doğal görünümlü, dayanıklı estetik gülüş tasarımı yapıyoruz." },
+      { k: ["kanal"], a: "İlerlemiş çürük/enfeksiyonda diş sinirini temizleyip dolgulayarak dişinizi çekmeden kurtarıyoruz; modern ve ağrısız tekniklerle." },
+      { k: ["çocuk", "cocuk", "süt diş", "pedodonti"], a: "Çocuklarımıza korkutmadan, eğlenceli bir yaklaşımla; flor ve fissür örtücü gibi koruyucu uygulamalar ve süt dişi tedavileri sunuyoruz." },
+      { k: ["diş eti", "kanama", "periodont", "diş taşı", "detertraj"], a: "Diş eti iltihabı, kanama ve diş taşı için derin temizlik ve periodontal tedaviler uyguluyoruz." },
+      { k: ["20 yaş", "yirmi yaş", "çekim", "cerrahi", "gömülü"], a: "Gömülü 20 yaş dişleri, zorlu çekimler ve küçük cerrahi işlemleri konforlu ve güvenli şekilde yapıyoruz." },
+      { k: ["whatsapp", "wp"], a: "Tabii! Aşağıdaki \"WhatsApp'tan bize ulaşın\" bağlantısına dokunarak hemen yazabilirsiniz." },
+      { k: ["merhaba", "selam", "iyi günler", "günaydın"], a: "Merhaba! 👋 Size nasıl yardımcı olabilirim? Aşağıdaki konulardan birini seçebilir veya sorunuzu yazabilirsiniz." },
+      { k: ["teşekkür", "sağol", "eyvallah"], a: "Rica ederiz! 🦷 Başka bir sorunuz olursa buradayım. Sağlıklı gülüşler!" }
+    ];
+
+    function cevapBul(metin) {
+      var t = (metin || "").toLocaleLowerCase("tr");
+      for (var i = 0; i < kurallar.length; i++) {
+        for (var j = 0; j < kurallar[i].k.length; j++) {
+          if (t.indexOf(kurallar[i].k[j]) > -1) return kurallar[i].a;
+        }
+      }
+      return "Bu konuda en doğru bilgiyi verebilmemiz için bizi aramanızı veya WhatsApp'tan yazmanızı öneririm. Aşağıdaki hazır başlıklardan da yararlanabilirsiniz. 🦷";
+    }
+
+    // --- Launcher ---
+    var ac = document.createElement("button");
+    ac.className = "sai-ac";
+    ac.type = "button";
+    ac.setAttribute("aria-label", "Serteser AI asistanını aç");
+    ac.innerHTML = robotIkon + '<span>Serteser AI</span>';
+    document.body.appendChild(ac);
+
+    // --- Panel ---
+    var panel = document.createElement("div");
+    panel.className = "sai-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-label", "Serteser AI sohbet");
+    panel.innerHTML =
+      '<div class="sai-bas">' +
+        '<div class="sai-avatar">' + robotIkon + '</div>' +
+        '<div class="sai-bas-metin"><b>Serteser AI</b><small><i class="sai-nokta"></i> Çevrimiçi · anında yanıt</small></div>' +
+        '<button class="sai-kapat" type="button" aria-label="Kapat">&times;</button>' +
+      '</div>' +
+      '<div class="sai-govde" aria-live="polite"></div>' +
+      '<div class="sai-cipler"></div>' +
+      '<form class="sai-giris" autocomplete="off">' +
+        '<input type="text" name="soru" placeholder="Sorunuzu yazın..." aria-label="Sorunuzu yazın" maxlength="200">' +
+        '<button type="submit" aria-label="Gönder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>' +
+      '</form>' +
+      '<a class="sai-wa" href="' + WA + '" target="_blank" rel="noopener">WhatsApp\'tan bize ulaşın →</a>';
+    document.body.appendChild(panel);
+
+    var govde = panel.querySelector(".sai-govde");
+    var cipler = panel.querySelector(".sai-cipler");
+    var form = panel.querySelector(".sai-giris");
+    var input = form.querySelector("input");
+    var acildi = false;
+
+    function kaydir() { govde.scrollTop = govde.scrollHeight; }
+    function balonEkle(metin, kim) {
+      var d = document.createElement("div");
+      d.className = "sai-mesaj sai-" + kim;
+      d.innerHTML = metin;
+      govde.appendChild(d);
+      kaydir();
+      return d;
+    }
+    function botYanit(metin) {
+      if (azalt) { balonEkle(metin, "bot"); return; }
+      var yaz = balonEkle('<span class="sai-yaziyor"><i></i><i></i><i></i></span>', "bot");
+      setTimeout(function () { yaz.innerHTML = metin; kaydir(); }, 650);
+    }
+    function cipleriKur() {
+      cipler.innerHTML = "";
+      konular.forEach(function (k) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "sai-cip";
+        b.textContent = k.c;
+        b.addEventListener("click", function () { balonEkle(k.q, "ben"); botYanit(k.a); });
+        cipler.appendChild(b);
+      });
+    }
+
+    var baslatildi = false;
+    function ilkMesaj() {
+      if (baslatildi) return;
+      baslatildi = true;
+      balonEkle("Merhaba! 👋 Ben <b>Serteser AI</b>, Diş Hekimi Murat Serteser muayenehanesinin yapay zeka asistanıyım. Size nasıl yardımcı olabilirim?", "bot");
+      cipleriKur();
+    }
+
+    function panelAc() {
+      panel.classList.add("acik");
+      ac.classList.add("gizli");
+      acildi = true;
+      ilkMesaj();
+      setTimeout(function () { input.focus(); }, 120);
+    }
+    function panelKapat() { panel.classList.remove("acik"); ac.classList.remove("gizli"); acildi = false; }
+
+    ac.addEventListener("click", panelAc);
+    panel.querySelector(".sai-kapat").addEventListener("click", panelKapat);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && acildi) panelKapat(); });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = input.value.trim();
+      if (!v) return;
+      balonEkle(v, "ben");
+      input.value = "";
+      botYanit(cevapBul(v));
+    });
+  })();
+
 })();
